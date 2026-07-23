@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>团队力量 - 河南不是哥们食品有限公司</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Microsoft YaHei', sans-serif; background-color: #F5F0E1; color: #3B2F2F; line-height: 1.6; }
+        
+        header { background-color: #3B2F2F; padding: 20px 0; position: sticky; top: 0; z-index: 1000; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { height: 40px; width: auto; }
+        .logo-text { color: #B8860B; font-size: 24px; font-weight: bold; margin-left: 10px; }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links li a { color: #F5F0E1; text-decoration: none; font-size: 16px; transition: color 0.3s; }
+        .nav-links li a:hover { color: #B8860B; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 25px; height: 3px; background-color: #F5F0E1; }
+        
+        .hero { background-color: #3B2F2F; padding: 60px 0; text-align: center; }
+        .hero h1 { color: #F5F0E1; font-size: 36px; margin-bottom: 15px; }
+        .hero p { color: #ccc; font-size: 18px; }
+        
+        .team-section { padding: 60px 0; }
+        .section-title { text-align: center; margin-bottom: 40px; font-size: 28px; color: #3B2F2F; position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 60px; height: 3px; background-color: #B8860B; }
+        
+        .department { margin-bottom: 60px; }
+        .department-title { font-size: 22px; color: #3B2F2F; margin-bottom: 30px; padding-bottom: 10px; border-bottom: 2px solid #B8860B; }
+        
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; }
+        
+        .team-card { background-color: #fff; padding: 25px; text-align: center; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .team-card:hover { transform: translateY(-5px); }
+        
+        .team-photo { width: 150px; height: 150px; border-radius: 50%; background-size: cover; background-position: center; margin: 0 auto 20px; background-color: #8B7355; }
+        
+        .team-name { font-size: 18px; font-weight: bold; color: #3B2F2F; margin-bottom: 5px; }
+        .team-position { font-size: 14px; color: #B8860B; }
+        
+        .health-bar { position: fixed; bottom: 0; left: 0; right: 0; background-color: #8B0000; color: #fff; text-align: center; padding: 10px 0; font-size: 14px; font-weight: bold; z-index: 9999; }
+        
+        footer { background-color: #3B2F2F; color: #F5F0E1; padding: 40px 0; text-align: center; margin-top: 60px; }
+        footer p { margin-bottom: 10px; font-size: 14px; }
+        footer .copyright { color: #888; font-size: 12px; }
+        
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background-color: #3B2F2F; padding: 20px; gap: 15px; }
+            .nav-links.active { display: flex; }
+            .hamburger { display: flex; }
+            .hero h1 { font-size: 28px; }
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @media (max-width: 480px) {
+            .team-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <img src="picture/logo.png" alt="不是哥们食品" class="logo-img">
+                    <span class="logo-text">不是哥们食品</span>
+                </a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html#home">首页</a></li>
+                    <li><a href="index.html#products">产品展示</a></li>
+                    <li><a href="index.html#about">关于我们</a></li>
+                    <li><a href="index.html#partnership">招商合作</a></li>
+                    <li><a href="index.html#news">企业资讯</a></li>
+                    <li><a href="team.html">团队力量</a></li>
+                    <li><a href="index.html#contact">联系我们</a></li>
+                </ul>
+                <div class="hamburger" onclick="toggleNav()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>团队力量</h1>
+            <p>专业团队，共创辉煌</p>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="container">
+            <h2 class="section-title">核心团队</h2>
+            
+            <div class="department">
+                <h3 class="department-title">管理团队</h3>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-photo" style="background-image: url('picture/CEO.png');"></div>
+                        <div class="team-name">王子拐</div>
+                        <div class="team-position">董事长</div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-photo" style="background-image: url('picture/xd.jpg');"></div>
+                        <div class="team-name">邢硕航</div>
+                        <div class="team-position">大股东</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="department">
+                <h3 class="department-title">安保部门</h3>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-photo" style="background-image: url('picture/yzy.jpg');"></div>
+                        <div class="team-name">闫中源</div>
+                        <div class="team-position">安保负责人</div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-photo" style="background-image: url('picture/zyz.jpg');"></div>
+                        <div class="team-name">张艳中</div>
+                        <div class="team-position">安保负责人</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="department">
+                <h3 class="department-title">后勤部门</h3>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-photo" style="background-image: url('picture/wym.jpg');"></div>
+                        <div class="team-name">王垚铭</div>
+                        <div class="team-position">后勤负责人</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="department">
+                <h3 class="department-title">产品研发部门</h3>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-photo" style="background-image: url('picture/gx.jpg');"></div>
+                        <div class="team-name">郭鑫</div>
+                        <div class="team-position">研发负责人</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="department">
+                <h3 class="department-title">技术部门</h3>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-photo" style="background-image: url('picture/lipe.jpg');"></div>
+                        <div class="team-name">LIPE</div>
+                        <div class="team-position">技术负责人</div>
+                    </div>
+                </div>
+            </div>
+
+            <p style="text-align: center; color: #8B0000; font-weight: bold; margin-top: 30px;">健康提示：槟榔有害健康，请勿过量食用。</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>河南不是哥们食品有限公司</p>
+            <p>地址：碧桂园浚州府</p>
+            <p>联系电话：【后续补充号码】</p>
+            <p>联系微信：W2079145718</p>
+            <p class="copyright">©2026 河南不是哥们食品有限公司 版权所有</p>
+            <p style="color: #FF6B6B; font-weight: bold; margin-top: 10px;">健康警示：槟榔有害健康，请勿过量食用</p>
+        </div>
+    </footer>
+
+    <div class="health-bar">健康提示：槟榔有害健康，请勿过量食用。</div>
+
+    <script>
+        function toggleNav() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
